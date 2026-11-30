@@ -1,0 +1,11 @@
+/* tool-config: page-level placement only. 20 margin + ToolHeader 52 + gap 12 + 796 body = 900
+   (the library's ToolDemo edit page: .demo-tool-page / .demo-tool-edit, 1400 wide). */
+.pt-tool-config {
+  display: flex; flex-direction: column; gap: 12px;
+  height: 100vh; min-width: 1024px; padding: 20px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-1);
+}
+.pt-tool-config__body { flex: 1; min-height: 0; display: flex; align-items: stretch; }
+.pt-tool-config__body > .m-toolbar { height: auto; }
+.pt-tool-config__panel { height: auto; align-self: stretch; }
+.pt-tool-config__hint { font-size: 11px; color: var(--molar-system-neutral-foreground-4); }

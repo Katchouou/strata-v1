@@ -1,0 +1,429 @@
+@import "tailwindcss";
+
+/*
+ * Strata design tokens, remixed from the nor.ma visual system:
+ * Suisse Intl, ink-on-paper palette (#0a0a0a / #6b6b6b / #a1a1a1 on #fff / #f5f5f5),
+ * coal #111 dark bands, hairline #0a0a0a1a dividers, pill controls, 16px cards and
+ * 28px inset sections, and the cubic-bezier(.22,1,.36,1) ease.
+ * Every value is a CSS variable so previews can switch theme and density live.
+ */
+
+:root,
+[data-theme="light"] {
+  --st-bg: #ffffff;
+  --st-subtle: #f5f5f5;
+  --st-muted: #ececec;
+  --st-surface: #ffffff;
+  --st-fg: #0a0a0a;
+  --st-fg-2: #6b6b6b;
+  --st-fg-3: #a1a1a1;
+  --st-line: #0a0a0a1a;
+  --st-line-strong: #0a0a0a33;
+  --st-inverse: #0a0a0a;
+  --st-on-inverse: #ffffff;
+  --st-accent: #1f6feb;
+  --st-accent-soft: #e9f1fe;
+  --st-on-accent: #ffffff;
+  --st-danger: #c4261d;
+  --st-danger-soft: #fdecea;
+  --st-success: #067647;
+  --st-success-soft: #e7f4ec;
+  --st-warning: #9a4a06;
+  --st-warning-soft: #fcf1e3;
+  --st-ring: rgb(31 111 235 / 0.4);
+  --st-shadow-overlay: 0 24px 60px -24px rgb(0 0 0 / 0.3), 0 2px 6px rgb(0 0 0 / 0.04);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --st-bg: #111111;
+  --st-subtle: #1a1a1a;
+  --st-muted: #262626;
+  --st-surface: #161616;
+  --st-fg: #ffffff;
+  --st-fg-2: #a3a3a3;
+  --st-fg-3: #737373;
+  --st-line: #ffffff24;
+  --st-line-strong: #ffffff40;
+  --st-inverse: #ffffff;
+  --st-on-inverse: #0a0a0a;
+  --st-accent: #6aa6ff;
+  --st-accent-soft: #15233d;
+  --st-on-accent: #0a0a0a;
+  --st-danger: #ff7a70;
+  --st-danger-soft: #3a1513;
+  --st-success: #4cc38a;
+  --st-success-soft: #10291d;
+  --st-warning: #f5a657;
+  --st-warning-soft: #33210d;
+  --st-ring: rgb(106 166 255 / 0.5);
+  --st-shadow-overlay: 0 24px 60px -24px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 255 255 / 0.06);
+  color-scheme: dark;
+}
+
+:root,
+[data-density="comfortable"] {
+  --st-control: 2.5rem;
+  --st-control-sm: 2.25rem;
+  --st-control-lg: 3rem;
+  --st-pad: 1.25rem;
+  --st-gap: 0.75rem;
+  --st-row: 3.25rem;
+}
+
+[data-density="compact"] {
+  --st-control: 2rem;
+  --st-control-sm: 1.75rem;
+  --st-control-lg: 2.5rem;
+  --st-pad: 0.875rem;
+  --st-gap: 0.5rem;
+  --st-row: 2.5rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-suisse), "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-bg: var(--st-bg);
+  --color-subtle: var(--st-subtle);
+  --color-muted: var(--st-muted);
+  --color-surface: var(--st-surface);
+  --color-fg: var(--st-fg);
+  --color-fg-2: var(--st-fg-2);
+  --color-fg-3: var(--st-fg-3);
+  --color-line: var(--st-line);
+  --color-line-strong: var(--st-line-strong);
+  --color-inverse: var(--st-inverse);
+  --color-on-inverse: var(--st-on-inverse);
+  --color-accent: var(--st-accent);
+  --color-accent-soft: var(--st-accent-soft);
+  --color-on-accent: var(--st-on-accent);
+  --color-danger: var(--st-danger);
+  --color-danger-soft: var(--st-danger-soft);
+  --color-success: var(--st-success);
+  --color-success-soft: var(--st-success-soft);
+  --color-warning: var(--st-warning);
+  --color-warning-soft: var(--st-warning-soft);
+  --color-coal: #111111;
+  --color-coal-2: #1a1a1a;
+
+  --spacing-control: var(--st-control);
+  --spacing-control-sm: var(--st-control-sm);
+  --spacing-control-lg: var(--st-control-lg);
+  --spacing-pad: var(--st-pad);
+  --spacing-gap: var(--st-gap);
+  --spacing-row: var(--st-row);
+
+  --radius-control: 9999px;
+  --radius-panel: 1rem;
+  --radius-section: 28px;
+
+  --shadow-overlay: var(--st-shadow-overlay);
+
+  --text-display: clamp(2rem, 1.35rem + 2.8vw, 3.5rem);
+  --text-h2: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+  --text-h3: clamp(1.125rem, 0.95rem + 0.7vw, 1.375rem);
+  --text-body-lg: 1.0625rem;
+  --text-data: clamp(1.875rem, 1.1rem + 2.1vw, 2.75rem);
+
+  --ease-strata: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Interaction states that previews can also force with data-force="hover|focus|active". */
+@custom-variant is-hover {
+  &:hover {
+    @slot;
+  }
+  &[data-force~="hover"] {
+    @slot;
+  }
+}
+@custom-variant is-active {
+  &:active {
+    @slot;
+  }
+  &[data-force~="active"] {
+    @slot;
+  }
+}
+@custom-variant is-focus {
+  &:focus-visible {
+    @slot;
+  }
+  &[data-force~="focus"] {
+    @slot;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizelegibility;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--st-bg);
+    color: var(--st-fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv01", "cv11";
+  }
+  ::selection {
+    background: var(--st-inverse);
+    color: var(--st-on-inverse);
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--st-accent);
+    outline-offset: 2px;
+  }
+  /*
+   * Chinese: CJK glyphs need open tracking and taller lines than Suisse headlines, and
+   * "ch"-based measures are about half as many characters, so they are widened.
+   */
+  html:lang(zh) [class*="tracking-[-"] {
+    letter-spacing: 0;
+  }
+  html:lang(zh) :is(h1, h2, h3)[class*="leading-[1.0"],
+  html:lang(zh) :is(h1, h2, h3)[class*="leading-[1.1"] {
+    line-height: 1.22;
+  }
+  html:lang(zh) :is(h1, h2)[class*="max-w-["][class*="ch]"] {
+    max-width: none;
+  }
+  html:lang(zh) body {
+    font-feature-settings: normal;
+  }
+  /* Grid tracks must not grow to fit wide code blocks or tables; those scroll inside. */
+  .grid > * {
+    min-width: 0;
+  }
+}
+
+.nums {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum", "lnum";
+}
+
+.ring-focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--st-ring);
+}
+
+@keyframes st-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes st-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+@keyframes st-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-soft {
+  0% {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes review-in {
+  0% {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+@keyframes tier-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes stock-ping {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+@keyframes stock-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes qb-fade {
+  0% {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes qb-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.st-spin {
+  animation: st-spin 0.8s linear infinite;
+}
+.st-skeleton {
+  background: linear-gradient(90deg, var(--st-muted) 25%, var(--st-subtle) 50%, var(--st-muted) 75%);
+  background-size: 200% 100%;
+  animation: st-shimmer 1.4s ease-in-out infinite;
+}
+.st-rise {
+  animation: st-rise 0.45s var(--ease-strata) both;
+}
+.fade-soft {
+  animation: fade-soft 0.6s var(--ease-strata) both;
+}
+.review-in {
+  animation: review-in 0.6s var(--ease-strata) both;
+}
+.tier-reveal {
+  animation: tier-reveal 0.32s var(--ease-strata) both;
+}
+.stock-ping {
+  animation: stock-ping 2.2s var(--ease-strata) infinite;
+}
+.stock-rise {
+  animation: stock-rise 0.6s var(--ease-strata) 0.9s both;
+}
+.qb-backdrop {
+  animation: 0.2s both qb-fade;
+}
+.qb-panel {
+  animation: qb-pop 0.32s var(--ease-strata) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .st-spin,
+  .st-skeleton,
+  .st-rise,
+  .fade-soft,
+  .review-in,
+  .tier-reveal,
+  .stock-ping,
+  .qb-backdrop,
+  .qb-panel {
+    animation: none;
+  }
+  .stock-rise {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Rendered Molar component docs (index.md → HTML, site/molar-doc.ts)
+   ------------------------------------------------------------------ */
+.molar-doc { font-size: 0.9375rem; line-height: 1.65; color: var(--st-fg); }
+.molar-doc > * + * { margin-top: 1rem; }
+.molar-doc h2 { margin-top: 2.75rem; padding-top: 2.25rem; border-top: 1px solid var(--st-line); font-size: var(--text-h3); font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; scroll-margin-top: 6rem; }
+.molar-doc > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.molar-doc h3 { margin-top: 2rem; font-size: 1.0625rem; font-weight: 600; scroll-margin-top: 6rem; }
+.molar-doc h4 { margin-top: 1.5rem; font-size: 0.9375rem; font-weight: 600; }
+.molar-doc__anchor { color: inherit; text-decoration: none; }
+.molar-doc__anchor:hover { text-decoration: underline; text-underline-offset: 4px; }
+.molar-doc p, .molar-doc li { color: var(--st-fg); }
+.molar-doc ul, .molar-doc ol { padding-left: 1.25rem; }
+.molar-doc ul { list-style: disc; }
+.molar-doc ol { list-style: decimal; }
+.molar-doc li + li { margin-top: 0.375rem; }
+.molar-doc li::marker { color: var(--st-fg-3); }
+.molar-doc a:not(.molar-doc__anchor) { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--st-line-strong); }
+.molar-doc a:not(.molar-doc__anchor):hover { text-decoration-color: currentColor; }
+.molar-doc strong { font-weight: 600; }
+.molar-doc :not(pre) > code { font-family: var(--font-mono); font-size: 0.8125em; padding: 0.1em 0.4em; border-radius: 6px; background: var(--st-subtle); border: 1px solid var(--st-line); word-break: break-word; }
+.molar-doc blockquote { border-left: 2px solid var(--st-line-strong); padding-left: 1rem; color: var(--st-fg-2); }
+.molar-doc hr { border: 0; border-top: 1px solid var(--st-line); margin: 2rem 0; }
+.molar-doc__code { overflow-x: auto; border-radius: 20px; background: #0b0d0e; color: #e8e8e8; padding: 1.125rem 1.25rem; font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.6; }
+.molar-doc__code code { font-family: inherit; white-space: pre; }
+.molar-doc__table { overflow-x: auto; border: 1px solid var(--st-line); border-radius: 16px; }
+.molar-doc table { width: 100%; border-collapse: collapse; font-size: 0.875rem; line-height: 1.5; }
+.molar-doc th { background: var(--st-subtle); text-align: left; font-weight: 500; color: var(--st-fg-2); font-size: 0.8125rem; }
+.molar-doc th, .molar-doc td { padding: 0.625rem 0.875rem; vertical-align: top; border-top: 1px solid var(--st-line); }
+.molar-doc thead th { border-top: 0; }
+.molar-doc td:first-child code { white-space: nowrap; }
+.molar-doc img { max-width: 100%; border-radius: 16px; border: 1px solid var(--st-line); }
+
+/* ------------------------------------------------------------------
+   Home hero backdrop (site/hero-backdrop.tsx): a grey wall with soft
+   window-light shadows falling across it, plus film grain blended with
+   `overlay`, the same treatment causal.so uses behind its product shot.
+   Drawn with gradients only (no image, no blur filter).
+   ------------------------------------------------------------------ */
+.hero-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hero-bg > * { position: absolute; inset: 0; }
+/* The lit wall: a touch brighter top-centre where the headline sits. */
+.hero-bg__wall { background: radial-gradient(90% 70% at 45% 18%, #e2e2e2 0%, #d8d8d8 45%, #d2d2d2 100%); }
+/* Big diagonal shadow from the lower left, edge softened over ~18% of the width. */
+.hero-bg__shade-a {
+  /* Shallow angle: the shadow rises from the lower left and stays under the headline. */
+  background: linear-gradient(22deg, #6c6c6c 0%, #6e6e6e 26%, rgb(118 118 118 / 0.9) 30%, rgb(160 160 160 / 0.55) 34%, rgb(205 205 205 / 0.18) 38%, transparent 41%);
+}
+/* A second shadow wedge in the top-right corner. */
+.hero-bg__shade-b {
+  background: linear-gradient(236deg, #6e6e6e 0%, #707070 18%, rgb(120 120 120 / 0.85) 22%, rgb(165 165 165 / 0.5) 27%, rgb(212 212 212 / 0.12) 32%, transparent 35%);
+}
+/* The window-frame kink in the lower shadow: a soft bulge so the edge is not a ruler line. */
+.hero-bg__shade-c {
+  background: radial-gradient(30% 26% at 40% 100%, rgb(108 108 108 / 0.7) 0%, rgb(130 130 130 / 0.35) 50%, transparent 78%);
+}
+/* Grain, blended like the reference (overlay over the wall). */
+.hero-bg__grain {
+  opacity: 0.55;
+  mix-blend-mode: overlay;
+  background-image: url("/sites/molar/grain-mono.svg");
+  background-size: 240px 240px;
+}
+.hero-bg__shades { animation: hero-light 30s ease-in-out infinite alternate; }
+@keyframes hero-light { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(1.5%, -1%, 0); } }
+@media (prefers-reduced-motion: reduce) { .hero-bg__shades { animation: none; } }

@@ -1,0 +1,41 @@
+/* data-entries: Common Layout recipe "data-entries" (Figma 2795:38901). Page-level placement only. */
+.pt-data-entries-page {
+  display: flex; flex-direction: column; gap: 12px;
+  height: 100vh; min-width: 1024px; padding: 20px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-1);
+}
+.pt-data-entries-main {
+  flex: 1; min-width: 0; min-height: 0;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 16px 12px 8px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-3);
+  border-radius: 16px;
+}
+.pt-data-entries-toolbar {
+  flex: none; height: 32px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.pt-data-entries-filters { flex-wrap: nowrap; }
+.pt-data-entries-actions { display: flex; align-items: center; gap: 12px; flex: none; }
+/* Sized by its rows (15 × 40 + header = 640 at 1440×900); scrolls when the viewport is shorter. */
+.pt-data-entries-table {
+  flex: 0 1 auto; min-height: 0; overflow: auto;
+  border-radius: 8px;
+  background: var(--molar-system-neutral-background-2);
+}
+/* Empty: the table takes the remaining height so the library's built-in empty illustration centres in it. */
+.pt-data-entries-table--empty { flex: 1 1 auto; display: flex; flex-direction: column; }
+.pt-data-entries-table--empty > .m-table-wrap { flex: 1; }
+.pt-data-entries-footer {
+  flex: none; height: 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.pt-data-entries-total { font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-4); }
+.pt-data-entries-body { flex: 1; min-height: 0; display: flex; gap: 12px; }
+.pt-data-entries-back {
+  flex: none; height: 18px;
+  display: flex; align-items: center; gap: 10px;
+}
+.pt-data-entries-backbtn { margin-left: -4px; margin-right: -4px; }
+.pt-data-entries-title { flex: 1; min-width: 0; font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pt-data-entries-share { margin-right: -4px; }

@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* Design tokens taken from nor.ma's compiled stylesheet. */
+@theme {
+  --font-sans: var(--font-suisse), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --color-ink: #0a0a0a;
+  --color-ink-2: #6b6b6b;
+  --color-ink-3: #a1a1a1;
+  --color-faint: #e3e3e3;
+  --color-paper: #fff;
+  --color-paper-2: #f5f5f5;
+  --color-paper-3: #ececec;
+  --color-coal: #111;
+  --color-coal-2: #1a1a1a;
+  --color-line: #0a0a0a1a;
+  --color-line-2: #0a0a0a0f;
+  --color-line-inverse: #ffffff24;
+  --color-accent: #0a0a0a;
+
+  --container-norma: 1040px;
+
+  --text-eyebrow: 0.8125rem;
+  --text-body: 1rem;
+  --text-body-lg: 1.0625rem;
+  --text-h3: clamp(1.125rem, 0.95rem + 0.7vw, 1.375rem);
+  --text-h2: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+  --text-h1: clamp(2rem, 1.35rem + 2.8vw, 3.5rem);
+  --text-data: clamp(2.5rem, 1.7rem + 3.4vw, 4rem);
+
+  --ease-norma: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizelegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv01", "cv11";
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+.nums {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum", "lnum";
+}
+
+@keyframes float-soft {
+  0%, to { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes fade-soft {
+  0% { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-soft { animation: fade-soft 0.6s var(--ease-norma) both; }
+
+@keyframes review-in {
+  0% { opacity: 0; filter: blur(4px); transform: translateY(16px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+.review-in { animation: review-in 0.6s var(--ease-norma) both; }
+
+@keyframes tier-reveal {
+  0% { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.tier-reveal { animation: tier-reveal 0.32s var(--ease-norma) both; }
+
+@keyframes stock-ping {
+  0% { opacity: 0.5; transform: scale(1); }
+  70%, to { opacity: 0; transform: scale(2.6); }
+}
+@keyframes stock-rise {
+  0% { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.stock-ping { animation: stock-ping 2.2s var(--ease-norma) infinite; }
+.stock-rise { animation: stock-rise 0.6s var(--ease-norma) 0.9s both; }
+
+@keyframes qb-fade {
+  0% { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes qb-pop {
+  0% { opacity: 0; transform: translateY(16px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.qb-backdrop { animation: 0.2s both qb-fade; }
+.qb-panel { animation: qb-pop 0.32s var(--ease-norma) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-soft, .review-in, .tier-reveal, .qb-backdrop, .qb-panel, .stock-ping { animation: none; }
+  .stock-rise { opacity: 1; animation: none; transform: none; }
+}

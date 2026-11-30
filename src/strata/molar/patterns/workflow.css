@@ -1,0 +1,54 @@
+/* workflow: Common Layout recipe "workflow" (Figma 2893:57586 / 2893:55460). Page-level placement only. */
+.pt-workflow-page {
+  display: flex; flex-direction: column; gap: 12px;
+  height: 100vh; min-width: 1024px; padding: 20px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-1);
+}
+.pt-workflow-body { flex: 1; min-height: 0; display: flex; gap: 12px; }
+/* Main card; the config panel is positioned inside it (right 8 / top 8 / bottom 8). */
+.pt-workflow-main {
+  position: relative;
+  flex: 1; min-width: 0; min-height: 0;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 16px 12px 8px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-3);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.pt-workflow-back { position: relative; z-index: 1; flex: none; height: 18px; display: flex; align-items: center; gap: 10px; }
+.pt-workflow-backbtn { margin: 0 -4px; }
+.pt-workflow-title {
+  flex: 1; min-width: 0; font-size: 12px; line-height: 18px;
+  color: var(--molar-system-neutral-foreground-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Canvas: covers the card below the back row (the end node runs under the zoom bar row, as in Figma).
+   The flow axis is centred on the whole main content, not on the space left of the panel. */
+.pt-workflow-spacer { flex: 1; min-height: 0; }
+.pt-workflow-canvas {
+  position: absolute; top: 46px; right: 0; bottom: 0; left: 0; overflow: hidden;
+  cursor: grab; touch-action: none; user-select: none;
+}
+.pt-workflow-canvas.is-panning { cursor: grabbing; }
+.pt-workflow-flow {
+  position: absolute; top: 24px; left: 50%; margin-left: -80px; width: 160px;
+  transform-origin: 50% 0;
+  cursor: default;
+}
+
+/* Fixed bar with the zoom controls bottom-left */
+.pt-workflow-bar { position: relative; z-index: 1; pointer-events: none; flex: none; height: 48px; padding: 4px 0; box-sizing: border-box; display: flex; align-items: center; }
+.pt-workflow-zoom {
+  pointer-events: auto;
+  display: flex; align-items: center; gap: 8px;
+  height: 40px; padding: 8px 12px; box-sizing: border-box;
+  border-radius: 8px;
+  background: var(--molar-system-neutral-background-2);
+}
+
+.pt-workflow-panel { position: absolute; top: 8px; right: 8px; bottom: 8px; overflow-y: auto; z-index: 2; }
+.pt-workflow-addteam { margin-right: -12px; }
+.pt-workflow-quick { display: flex; flex-direction: column; gap: 12px; }
+.pt-workflow-empty { font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-4); }
+.pt-workflow-danger { color: var(--molar-system-status-error); }

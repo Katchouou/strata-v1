@@ -1,0 +1,27 @@
+/* STRATA HOST PATCH: base.css, scoped. Portal roots (toaster, dialog overlay, floating
+   panels, tooltips) render into document.body, so they are listed next to .molar-scope. */
+:where(.molar-scope, .m-toaster, .m-overlay, .m-floating, .m-tooltip--floating) {
+  color: var(--molar-system-neutral-foreground-2);
+  font-family: "Inter", "PingFang SC", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+  font-size: 12px; line-height: 18px; font-weight: 400; letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  text-align: start;
+}
+:where(.molar-scope, .m-toaster, .m-overlay, .m-floating, .m-tooltip--floating) :where(*, *::before, *::after) { box-sizing: border-box; letter-spacing: normal; }
+.molar-scope { background: var(--molar-system-neutral-background-1); }
+:where(.molar-scope, .m-toaster, .m-overlay, .m-floating, .m-tooltip--floating) :where(h1, h2, h3, h4, p) { margin: 0; }
+:where(.molar-scope, .m-toaster, .m-overlay, .m-floating, .m-tooltip--floating) :where(button) { font-family: inherit; cursor: pointer; }
+:where(.molar-scope, .m-overlay, .m-floating) ::placeholder { color: var(--molar-system-neutral-foreground-5); }
+:where(.molar-scope, .m-floating) ::-webkit-scrollbar { width: 8px; height: 8px; }
+:where(.molar-scope, .m-floating) ::-webkit-scrollbar-thumb { background: var(--system-neutral-background-button); border-radius: 999px; }
+:where(.molar-scope, .m-floating) ::-webkit-scrollbar-track { background: transparent; }
+.m-num { font-family: "Inter", "PingFang SC", sans-serif; }
+
+/* ============================================================
+   Generic helpers
+   ============================================================ */
+.m-row { display: flex; align-items: center; gap: 8px; }
+.m-col { display: flex; flex-direction: column; gap: 8px; }
+.m-between { justify-content: space-between; }
+.m-grow { flex: 1; min-width: 0; }
+.m-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

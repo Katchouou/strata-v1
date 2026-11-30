@@ -1,0 +1,6 @@
+/* The embed page gives the workspace the full viewport (the playground set html/body/#root to 100%). */
+.intool-review { height: 100vh; }
+.m-intool__canvas { position: relative; }
+.intool-review__footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 24px; padding-left: 8px; color: var(--molar-system-neutral-foreground-4); }
+.intool-review__footer .m-pagination { min-width: 0; }
+.intool-review__notice { position: fixed; left: 50%; top: 52px; transform: translateX(-50%); z-index: 3; }

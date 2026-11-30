@@ -1,0 +1,15 @@
+# In-Tool Components
+
+The annotation workbench uses `InToolLayout`; the tool configuration editor still uses `ToolHeader` and `DefaultToolbar`. The two are not the same set of toolbars.
+
+| Component | Spec and interaction |
+| --- | --- |
+| `InToolLayout` | Pass the `header` config, the canvas `children`, and optional `footer` and `sidePanel` content. It automatically assembles a 40px header bar, a 36px left bar, an adaptive canvas, and a collapsible right bar. The parent container provides the height. Do not wrap another `SidePanel` inside `sidePanel`. |
+| `InToolHeader`, `InToolToolbar` | The top and left side reuse the same group of six items from Figma; `restart` and the icons in the same group are all 16px, and buttons are 24px; `onAction` receives the same keys. The task menu, mode, back, and business buttons are wired in by the host. The Header's Switcher shows only the two options for the current scenario, and does not add a third option because the review input is wired in. |
+| `CollapsibleToolSidePanel` | Reuses `SidePanel kind="tool"`. Lightly dragging the edge to the right collapses it to 36px; dragging the narrow bar to the left or clicking the top icon restores it. Supports arrow keys and controlled `collapsed` / `onCollapsedChange`; collapsing does not unmount the content. |
+| `InToolReviewActions` | The `decisionActions` slot of the review header bar uses this component directly: skip, send back (red cross), approve (white check). The icons come from the Figma review button group `2617:93482` and must not be replaced with generic icons or the verdict icons of `ReviewInput`. |
+| `ReviewInput` | Opens from the mouse click position only when a specific component on the canvas is clicked in review mode; when there is not enough room to the right or below, it opens inward. Switching modes and the header bar 「打回」 (Send back) do not trigger it. 424×42; the red cross marks wrong, the blue check marks right. The default background of the two 32px Large Icon Fill Buttons follows that button's Hover container; on mouse hover, only the current button's background gets an extra `#646B78` layer (20% opacity), and the icon does not change; it restores when the mouse leaves, and no layer is added when disabled. `onJudge({ verdict, reason })` submits the verdict for the current component; Esc calls `onDismiss` without submitting. The six-dot handle only moves the popover and does not resize its width. |
+
+The player's replay is a separate 8px `arrow-circle-reset`, not the toolbar's 16px `Linear / Arrows / Restart`. Both have a 24px touch area.
+
+Local review entry point: run `npm run dev`, open `/in-tool.html`, and click a specific component on the canvas in 「审核」 (Review) mode. Entering the mode does not open the popover automatically, and clicking a container title or media controls does not open it either. The example stores verdicts temporarily per current frame and component; `onJudge` does not define the style of the side panel records, and do not use `SidePanelNodeItem` in place of review records.

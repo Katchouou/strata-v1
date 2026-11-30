@@ -1,0 +1,82 @@
+/* task-settings: Common Layout recipe "task-settings" (Figma 2870:51766). Page-level placement only. */
+.pt-task-settings-page {
+  display: flex; flex-direction: column; gap: 12px;
+  height: 100vh; min-width: 1024px; padding: 20px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-1);
+}
+.pt-task-settings-body { flex: 1; min-height: 0; display: flex; gap: 12px; }
+.pt-task-settings-main {
+  flex: 1; min-width: 0; min-height: 0;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 16px 12px 8px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-3);
+  border-radius: 16px;
+}
+.pt-task-settings-back { flex: none; height: 18px; display: flex; align-items: center; gap: 10px; }
+.pt-task-settings-backbtn { margin: 0 -4px; }
+.pt-task-settings-title {
+  flex: 1; min-width: 0; font-size: 12px; line-height: 18px;
+  color: var(--molar-system-neutral-foreground-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pt-task-settings-switch { flex: none; height: 32px; display: flex; justify-content: center; }
+
+/* Settings scroll area: 720 column centred, so the side gutters are (width − 720) / 2. */
+.pt-task-settings-scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable both-edges; padding: 24px 0 89px; box-sizing: border-box; }
+.pt-task-settings-column { width: 100%; max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+.pt-task-settings-section { display: flex; flex-direction: column; gap: 16px; margin: 0; }
+.pt-task-settings-section-title {
+  display: flex; align-items: center; gap: 4px; height: 24px; margin: 0;
+  font-size: 16px; line-height: 24px; font-weight: 400;
+  color: var(--molar-system-neutral-foreground-2);
+}
+.pt-task-settings-section-icon { width: 16px; height: 16px; display: inline-flex; }
+.pt-task-settings-section-icon svg { width: 100%; height: 100%; }
+.pt-task-settings-card {
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 16px 24px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-2);
+  border-radius: 8px;
+}
+
+/* Task status box */
+.pt-task-settings-status {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 14px 12px; border-radius: 8px;
+  background: var(--molar-system-neutral-background-3);
+}
+.pt-task-settings-status-label { font-size: 14px; line-height: 20px; color: var(--molar-system-neutral-foreground-3); }
+.pt-task-settings-status-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.pt-task-settings-status-value { font-size: 14px; }
+.pt-task-settings-status-actions { display: flex; align-items: center; gap: 8px; }
+.pt-task-settings-vdiv { width: 1px; height: 12px; background: var(--molar-system-neutral-foreground-5); }
+.pt-task-settings-danger { color: var(--molar-system-status-error); }
+
+/* Team card */
+.pt-task-settings-org {
+  display: flex; align-items: center; gap: 8px; height: 24px;
+  font-size: 16px; line-height: 24px; color: var(--molar-system-neutral-foreground-2);
+}
+.pt-task-settings-org-icon {
+  width: 20px; height: 20px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--system-brand-background-soft); color: var(--system-brand-foreground-focus-select);
+}
+.pt-task-settings-org-icon svg { width: 14px; height: 14px; }
+.pt-task-settings-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  padding: 12px 0; border-radius: 8px;
+  background: var(--molar-system-neutral-background-3);
+}
+.pt-task-settings-stat { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.pt-task-settings-stat + .pt-task-settings-stat { border-left: 1px solid var(--molar-system-neutral-stroke-1); }
+.pt-task-settings-stat-label {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-3);
+}
+.pt-task-settings-stat-icon { width: 14px; height: 14px; display: inline-flex; }
+.pt-task-settings-stat-icon svg { width: 100%; height: 100%; }
+.pt-task-settings-stat-value { font-size: 20px; line-height: 28px; color: var(--molar-system-neutral-foreground-2); font-variant-numeric: tabular-nums; }
+
+/* Fixed bar */
+.pt-task-settings-bar { flex: none; height: 48px; padding: 8px 0; box-sizing: border-box; display: flex; justify-content: flex-end; gap: 8px; }
+.pt-task-settings-barbtn { min-width: 80px; }

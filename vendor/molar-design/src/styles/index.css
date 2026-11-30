@@ -1,0 +1,7 @@
+/* Global entry: tokens → base.
+   STRATA HOST PATCH: the original also imported ./fonts.css (Google Fonts @import) and
+   ./base.css, whose html/body/element rules would restyle the whole docs site. Here Inter
+   loads through a <link> in the site root, and scoped-base.css applies the same rules only
+   inside .molar-scope and the library's portal roots. */
+@import './tokens.css';
+@import './scoped-base.css';

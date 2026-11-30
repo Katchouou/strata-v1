@@ -1,0 +1,33 @@
+/* task-list: Common Layout recipe "task-list" (Figma 2795:38901). Page-level placement only. */
+.pt-task-list-page {
+  display: flex; flex-direction: column; gap: 12px;
+  height: 100vh; min-width: 1024px; padding: 20px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-1);
+}
+.pt-task-list-main {
+  flex: 1; min-height: 0;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 12px 12px 8px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-3);
+  border-radius: 16px;
+}
+.pt-task-list-toolbar {
+  flex: none; height: 32px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.pt-task-list-filters { flex-wrap: nowrap; }
+.pt-task-list-actions { display: flex; align-items: center; gap: 12px; flex: none; }
+/* Sized by its rows (16 × 40 + header = 680 at 1440×900); scrolls when the viewport is shorter. */
+.pt-task-list-table {
+  flex: 0 1 auto; min-height: 0; overflow: auto;
+  border-radius: 8px;
+  background: var(--molar-system-neutral-background-2);
+}
+/* Empty: the table takes the remaining height so the library's built-in empty illustration centres in it. */
+.pt-task-list-table--empty { flex: 1 1 auto; display: flex; flex-direction: column; }
+.pt-task-list-table--empty > .m-table-wrap { flex: 1; }
+.pt-task-list-footer {
+  flex: none; height: 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.pt-task-list-total { font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-4); }

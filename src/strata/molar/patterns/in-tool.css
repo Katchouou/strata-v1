@@ -1,0 +1,6 @@
+/* in-tool: page-level placement only (same rules as the library's playground/demos/intool-review.css). */
+.pt-in-tool { height: 100vh; }
+.pt-in-tool .m-intool__canvas { position: relative; }
+.pt-in-tool__footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 24px; padding-left: 8px; color: var(--molar-system-neutral-foreground-4); }
+.pt-in-tool__footer .m-pagination { min-width: 0; }
+.pt-in-tool__notice { position: fixed; left: 50%; top: 52px; transform: translateX(-50%); z-index: 3; }
