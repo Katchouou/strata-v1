@@ -149,6 +149,38 @@ export function GuidePage({ lang }: { lang: Lang }) {
         </Container>
       </section>
 
+      <section aria-labelledby="tips-title" className="py-12 sm:py-16">
+        <Container wide>
+          <Reveal>
+            <SectionHead id="tips-title" title={t("Before you generate.", "生成前请注意。")} />
+          </Reveal>
+          <div className="mt-10 grid gap-4 lg:grid-cols-2">
+            <Reveal>
+              <div className="flex h-full flex-col gap-3 rounded-[28px] border border-line bg-bg p-8">
+                <p className="text-[length:var(--text-h3)] font-semibold">{t("Use Claude Opus 5.5.", "推荐使用 Claude Opus 5.5。")}</p>
+                <p className="text-[0.9375rem] leading-relaxed text-fg-2">
+                  {t(
+                    "In our tests Codex sometimes skips the Skill’s instructions, possibly a model bias. Try other models if you like and compare.",
+                    "目前测试中 Codex 会出现绕过 Skill 指令的情况，可能是模型偏差。也可以自行尝试其他模型。",
+                  )}
+                </p>
+              </div>
+            </Reveal>
+            <Reveal delay={80}>
+              <div className="flex h-full flex-col gap-3 rounded-[28px] border border-line bg-bg p-8">
+                <p className="text-[length:var(--text-h3)] font-semibold">{t("Working from a PRD? Summarize it first.", "用 PRD？先让 AI 总结。")}</p>
+                <p className="text-[0.9375rem] leading-relaxed text-fg-2">
+                  {t(
+                    "Don’t send the PRD link. Ask the AI to summarize the PRD first, then generate from the summary, one page at a time for multi-page work. Otherwise open questions in the PRD can be taken as high-priority instructions.",
+                    "不要直接发 PRD 链接。先让 AI 总结 PRD，再按总结生成；多个页面分步骤逐个生成。这样 PRD 里还没确定的内容，不会被 AI 当成高优先级指令。",
+                  )}
+                </p>
+              </div>
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
       <section aria-labelledby="workflow-title" className="py-12 sm:py-16">
         <Container wide>
           <Reveal>
