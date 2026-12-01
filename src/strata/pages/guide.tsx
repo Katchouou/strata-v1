@@ -214,7 +214,7 @@ export function GuidePage({ lang }: { lang: Lang }) {
             <SectionHead
               id="prompt-title"
               title={t("The request template.", "需求模板。")}
-              intro={t("One sentence is enough for the Skill. For a complete request, replace each [placeholder], or use the builder below.", "对 Skill 来说一句话就够。想写完整需求时，替换每个 [占位符]，或使用下方的构建器。")}
+              intro={t("One sentence is enough for the Skill. For a complete request, replace each [placeholder], or use the builder below.", "最基本的生成指令：「生成此页面」配合截图就够。想写完整需求时，可以参考右边结构。")}
             />
           </Reveal>
           <Reveal delay={80}>
@@ -229,7 +229,7 @@ export function GuidePage({ lang }: { lang: Lang }) {
             <Reveal>
               <SectionHead
                 id="builder-title"
-                title={t("Build the request.", "编写需求。")}
+                title={t("Build the request.", "自定义需求。")}
                 intro={t("Pattern pages link here pre-filled. Copy the request or the JSON, and check it before you run it.", "从模式页跳转过来时会自动预填。复制需求或 JSON，运行前先校验。")}
               />
             </Reveal>
